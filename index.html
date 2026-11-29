@@ -5,39 +5,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07111f">
-  <title>Dark Case | القضية المظلمة</title>
+  <title>Dark Case</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
   <div class="app">
     <header class="header">
       <div class="logo">DARK <span>CASE</span></div>
-      <div class="status">
-        <span class="status-dot"></span>
-        جاهزين للقضية؟
-      </div>
+      <div class="status"><span class="status-dot"></span> القضية جاهزة</div>
     </header>
 
     <main>
-      <section class="hero">
+      <section class="hero" id="hero">
         <div class="hero-tag">THE CASE IS WAITING</div>
         <h1>كل شخص عنده <span>سر</span></h1>
-        <p>كوّن مجموعتك، وزّع الأدوار، واكتشف مين المجرم قبل فوات الأوان</p>
-        <button id="startBtn" class="primary-btn">ابدأ القضية</button>
+        <p>كوّن مجموعتك واكتشف مين المجرم</p>
+        <button class="primary-btn" id="startBtn">إعداد القضية</button>
       </section>
 
-      <section id="setup" class="panel">
+      <section class="panel" id="setup">
         <div class="section-heading">
-          <h2>إعداد القضية</h2>
-          <p>جهّز اللاعبين والأدوار قبل البداية</p>
+          <h2>إعداد اللعبة</h2>
+          <p>جهّز اللاعبين والأدوار والوقت</p>
         </div>
 
         <div class="field">
-          <label for="playerName">اسم اللاعب</label>
+          <label>إضافة لاعب</label>
           <div class="input-row">
-            <input id="playerName" type="text" placeholder="اكتب اسم اللاعب">
-            <button id="addPlayerBtn" class="add-btn">إضافة</button>
+            <input id="playerName" placeholder="اسم اللاعب">
+            <button class="add-btn" id="addPlayerBtn">إضافة</button>
           </div>
         </div>
 
@@ -46,39 +42,70 @@
             <h3>اللاعبين</h3>
             <span id="playerCount">0 لاعبين</span>
           </div>
-          <div id="playersList" class="players-list">
-            <p class="empty">ما أضفت أي لاعب للحين</p>
-          </div>
+          <div id="playersList" class="players-list"></div>
         </div>
 
         <div class="roles-box">
           <div class="box-heading">
             <h3>الأدوار</h3>
-            <span>تحكم بالأدوار</span>
+            <span>فعّل الأدوار اللي تبيها</span>
           </div>
           <div id="rolesList"></div>
         </div>
 
-        <button id="distributeBtn" class="primary-btn full-btn">
-          وزّع الأدوار
-        </button>
+        <div class="roles-box">
+          <div class="box-heading">
+            <h3>التحكم بالوقت</h3>
+            <span>بالدقائق</span>
+          </div>
+
+          <label>مدة الليل</label>
+          <input id="nightTime" type="number" min="1" max="30" value="2">
+
+          <label>مدة النقاش</label>
+          <input id="discussionTime" type="number" min="1" max="60" value="3">
+
+          <label>مدة التصويت</label>
+          <input id="votingTime" type="number" min="1" max="30" value="2">
+        </div>
+
+        <button class="primary-btn full-btn" id="distributeBtn">ابدأ اللعبة ووزّع الأدوار</button>
       </section>
 
-      <section id="reveal" class="panel hidden">
+      <section class="panel hidden" id="reveal">
         <div class="section-heading">
           <h2>كشف الأدوار</h2>
-          <p>خل كل لاعب يشوف دوره لحاله</p>
+          <p>كل لاعب يشوف دوره بسرية</p>
         </div>
         <div id="revealContent"></div>
       </section>
+
+      <section class="panel hidden" id="game">
+        <div class="section-heading">
+          <h2 id="phaseTitle">مرحلة اللعبة</h2>
+          <p id="phaseDescription"></p>
+        </div>
+        <div class="timer-box">
+          <div id="timer">00:00</div>
+          <p id="timerLabel">الوقت المتبقي</p>
+        </div>
+        <div id="gameContent"></div>
+        <button class="primary-btn full-btn hidden" id="phaseNextBtn">المرحلة التالية</button>
+      </section>
+
+      <section class="panel hidden" id="hostPanel">
+        <div class="section-heading">
+          <h2>تحكم المضيف</h2>
+          <p>إدارة مراحل القضية</p>
+        </div>
+        <button class="add-btn full-btn" id="endPhaseBtn">إنهاء المرحلة</button>
+        <button class="add-btn full-btn" id="restartBtn">إعادة اللعبة</button>
+      </section>
     </main>
 
-    <footer>
-      DARK CASE <span>© 2026</span>
-    </footer>
+    <footer>DARK CASE <span>© 2026</span></footer>
   </div>
 
   <script src="app.js"></script>
 </body>
 </html>
-
